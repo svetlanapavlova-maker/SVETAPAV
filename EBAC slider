@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Slider 2 Imágenes 1080x1080</title>
+<style>
+  .slider-container {
+    position: relative;
+    width: 1080px;
+    height: 1080px;
+    overflow: hidden;
+    margin: 20px auto;
+    border-radius: 10px;
+  }
+
+  .slider-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* Imagen B (fondo) */
+  .img-bottom {
+    position: absolute;
+    top: 0;
+    left: 0;
+  }
+
+  /* Contenedor que “recorta” la imagen A */
+  .img-top-wrapper {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 50%;       /* empieza mostrando 50% de A */
+    height: 100%;
+    overflow: hidden;
+  }
+
+  .img-top {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Línea/handle del slider dentro de la imagen */
+  .slider-handle {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: #ffffff;
+    border-left: 1px solid #00000033;
+    border-right: 1px solid #00000033;
+    left: 50%;
+    transform: translateX(-50%);
+    pointer-events: none;
+  }
+
+  /* Input range debajo */
+  .slider-range {
+    width: 1080px;
+    max-width: 100%;
+    margin: 15px auto;
+    display: block;
+  }
+</style>
+</head>
+<body>
+
+<div class="slider-container">
+  <!-- Imagen B (fondo) -->
+  <img src="Ebac B.jpg" alt="Imagen B" class="img-bottom">
+
+  <!-- Imagen A (frente, se revela con el slider) -->
+  <div class="img-top-wrapper" id="imgTopWrapper">
+    <img src="Ebac A.jpg" alt="Imagen A" class="img-top">
+  </div>
+
+  <!-- Línea que marca la posición -->
+  <div class="slider-handle" id="sliderHandle"></div>
+</div>
+
+<!-- Control deslizante -->
+<input 
+  type="range" 
+  min="0" 
+  max="100" 
+  value="50" 
+  class="slider-range" 
+  id="sliderRange">
+
+<script>
+  const range = document.getElementById('sliderRange');
+  const imgTopWrapper = document.getElementById('imgTopWrapper');
+  const sliderHandle = document.getElementById('sliderHandle');
+
+  range.addEventListener('input', () => {
+    const val = range.value; // 0 - 100
+
+    // Cambia qué tanto se ve de la imagen A (de 0% a 100%)
+    imgTopWrapper.style.width = val + '%';
+
+    // Mueve la línea/handle a la misma posición
+    sliderHandle.style.left = val + '%';
+  });
+</script>
+
+</body>
+</html>
